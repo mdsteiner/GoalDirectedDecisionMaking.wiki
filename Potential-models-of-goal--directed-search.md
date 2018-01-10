@@ -53,14 +53,14 @@ Consider a game with a total number of trials T = 25, a goal G = 25
 
 Assume that on trial 14 a person has observed the following samples (7 from each option)
 
-- A: {5, 0, -5, -10, 20, 5, -10} (sum = 5)
-- B: {1, 1, 0, 1, -1, 1, 2} (sum = 6)
+- A: {5, 0, -5, -10, 20, 5, -10} (sum = 5, mean = 0.71, sd = 11.51)
+- B: {1, 1, 0, 1, -1, 1, 2} (sum = 6, mean = 0.86, sd = 0.95)
 
 Given these observations, the player has a current point total Y14 = 11.
 
-Assume that N = 5, given this
+Assume that N, the number of observations used to evaluate options, is N = 5:
 
-1. Consider the last N observations from each option. This creates the Recent Distribution (RD) of each option.
+1. Consider the last N = 5 observations from each option. This creates the Recent Distribution (RD) of each option.
     - X RD: {5, 0, -5, -10, 20}
     - Y RD: {1, 1, 0, 3, -1}
 
