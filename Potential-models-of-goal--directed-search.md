@@ -2,7 +2,7 @@
 
 | Parameter| Definition|
 |:------|:----|
-| A, B, C, ... | Choice Options |
+| X, Y, ...| Choice Options |
 |     T|    Total number of trials in task|
 |     G|    Goal number of points to be achieved by trial T|
 |     Tt|    Number of points earned by trial t|
