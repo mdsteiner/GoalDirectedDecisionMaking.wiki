@@ -4,8 +4,8 @@
 
 | Name| Description|
 |:------|:----|
-| SampEx: Sample Extrapolation| Consider N past observations from each option and assume this is the expected distribution of the option. Calculate the likelihood that selecting this option with this fixed distribution for the rest of the game would allow one to reach the goal. Select options proportionally to this likelihood.|
-
+| SampExHeur: Sample Extrapolation heuristic| Consider N past observations from each option and assume this is the expected distribution of the option. Calculate the likelihood that selecting this option with this fixed distribution for the rest of the game would allow one to reach the goal. Select options proportionally to this likelihood.|
+| StatExInt: Statistic extrapolation integration | Assume that each option is Normally distributed with the observed sample mean and standard deviation across all samples. Calculate the likelihood that selecting each option for the rest of the game using the definition of the sum of multiple independent Normal distributions. Select options proportionally to this likelihood.|
 
 ### Definitions
 
