@@ -8,21 +8,21 @@
 |     Tt|    Number of points earned by trial t|
 
 
-## Sample Extrapolation Model (SampEx)
+# Sample Extrapolation Model (SampEx)
 
-### Create Recent Distribution (RD)
+#### Create Recent Distribution (RD)
 
 1. Consider the last N observations from each option. This creates the Recent Distribution (RD) of each option.
     - X RD: {X(t-1), X(t-2), ... X(t-N)}
     - Y RD: {Y(t-1), Y(t-2), ... Y(t-N)}
 
-### Created Recent Extrapolated Distribution (ReD)
+#### Created Recent Extrapolated Distribution (ReD)
 
 2. Let R be T - t, the number of trials remaining in the task. Multiply each observation by R. This creates the Recent Extrapolated Distribution (ReD)
     - X ReD: {X(t-1) \* R, X(t-2) \* R, ... X(t-N) \* R},
     - Y ReD: {Y(t-1) \* R, Y(t-2) \* R, ... Y(t-N) \* R}
 
-### Calculate likelihood of reaching goal from ReD
+#### Calculate likelihood of reaching goal from ReD
 
 3. For each extrapolated outcome in the ReD, recode as 1 if it is greater than or equal to G - Yt (i.e. will reach the goal), and 0 if it is less than G - Yt (i.e.; will not reach the goal). Call this ReD_bin (ReD binary)
 
@@ -34,10 +34,9 @@
     - X pi: mean(X ReD_bin).
     - Y pi: mean(Y ReD_bin)
 
-### Select option
+#### Select option
 
-5. Select the option with the highest pi value. If two options have the same pi value, choose the one with the highest mean ReD.
-
+5. Select options proportionally to their pi values (e.g; softmax or e-greedy)
 
 ### Example
 
@@ -48,7 +47,31 @@ Assume that on trial 14 a person has observed the following samples (7 from each
 - A: {5, 0, -5, -10, 20, 5, -10} (sum = 5)
 - B: {1, 1, 0, 1, -1, 1, 2} (sum = 6)
 
-Given this, the player has a current point total Y14 = 11
+Given these observations, the player has a current point total Y14 = 11.
+
+Assume that N = 5, given this
+
+1. Consider the last N observations from each option. This creates the Recent Distribution (RD) of each option.
+    - X RD: {5, 0, -5, -10, 20}
+    - Y RD: {1, 1, 0, 3, -1}
+
+2. Multiply each outcome in the RD by (T - t) = 25 - 14 = 11 to get the ReD
+    - X ReD: {55, 0, -55, -110, 220}
+    - Y ReD: {11, 11, 0, 33, -11}
+
+3. The number of points necessary to reach the goal is 25 - 11 = 14. Calculate the percentage of extrapolated outcomes that reach the goal.
+
+ - X ReD_bin: {1, 0, 0, 0, 1}
+ - Y ReD_bin: {0, 0, 0, 1, 0}
+
+4. Calculate pi for each option
+
+ - X pi = 2 / 5 = 0.40
+ - Y pi = 1 / 5 = 0.20
+
+5. Select option proportionally to X pi and Y pi
+
+
 
 
 
