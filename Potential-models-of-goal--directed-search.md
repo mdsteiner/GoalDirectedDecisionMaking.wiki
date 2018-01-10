@@ -1,3 +1,15 @@
+### Models
+
+### Definitions
+
+| Name| Description|
+|:------|:----|
+| SampEx: Sample Extrapolation|  |
+|     T|    Total number of trials in task|
+|     G|    Goal number of points to be achieved by trial T|
+|     Tt|    Number of points earned by trial t|
+
+
 ### Definitions
 
 | Parameter| Definition|
