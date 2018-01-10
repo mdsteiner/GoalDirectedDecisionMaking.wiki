@@ -13,8 +13,8 @@
 - *Description* In the SampEx model, people are assumed to evaluate each option by drawing a sample of observed outcomes from that option, and using that sample to evaluate the likelihood that selecting that option for the rest of the game would lead them to reaching the goal.
 
 - *Parameters*
-    - 1) N, The number of samples used to evaluate options
-    - 2) Theta (or epsilon), a choice sensitivity parameter
+    - N, The number of samples used to evaluate options
+    - Theta (or epsilon), a choice sensitivity parameter
 
 #### Create Recent Distribution (RD)
 
