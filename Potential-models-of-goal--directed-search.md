@@ -5,10 +5,7 @@
 | A, B, C, ... | Choice Options |
 |     T|    Total number of trials in task|
 |     G|    Goal number of points to be achieved by trial T|
-|     $T_{t}$|    Number of points earned by trial t|
-|     64|    6|
-|     76|    8|
-|     93|   10|
+|     Tt|    Number of points earned by trial t|
 
 
 ## Sample Extrapolation Model (SampEx)
@@ -29,6 +26,6 @@
 
 3. Let For each extrapolated outcome in the ReD, recode as 1 if it is greater than or equal to G - Yt (i.e. will reach the goal), and 0 if it is less than G - Yt (i.e.; will not reach the goal)
 
-    - X ReD: {X(t-1) \* R > , X(t-2) \* R, ... X(t-N) \* R},
-    - Y ReD: {Y(t-1) \* R, Y(t-2) \* R, ... Y(t-N) \* R}
+    - X ReD: {X(t-1) \* R > (G - Yt), X(t-2) \* R > (G - Yt), ... X(t-N) \* R > (G - Yt)},
+    - Y ReD: {Y(t-1) \* R > (G - Yt), Y(t-2) \* R > (G - Yt), ... Y(t-N) \* R > (G - Yt)}
 
