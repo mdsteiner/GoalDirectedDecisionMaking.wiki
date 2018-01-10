@@ -12,6 +12,10 @@
 
 - In the SampEx model, people are assumed to evaluate each option by drawing a sample of observed outcomes from that option, and using that sample to evaluate the likelihood that selecting that option for the rest of the game would lead them to reaching the goal.
 
+- The model has 2 parameters
+    - N, The number of samples used to evaluate options
+    - Theta, a choice sensitivity parameter
+
 #### Create Recent Distribution (RD)
 
 1. Consider the last N observations from each option. This creates the Recent Distribution (RD) of each option.
@@ -76,7 +80,7 @@ Assume that N = 5, given this
 
 5. Select option proportionally to X pi and Y pi
 
-
+- p(select X) = softmax(X pi, Y pi, Theta), or e-greedy(X pi, Y pi, epsilon)
 
 
 
