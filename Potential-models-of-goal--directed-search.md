@@ -10,11 +10,16 @@
 
 # Sample Extrapolation Model (SampEx)
 
+- In the SampEx model, people are assumed to evaluate each option by drawing a sample of observed outcomes from that option, and using that sample to evaluate the likelihood that selecting that option for the rest of the game would lead them to reaching the goal.
+
 #### Create Recent Distribution (RD)
 
 1. Consider the last N observations from each option. This creates the Recent Distribution (RD) of each option.
     - X RD: {X(t-1), X(t-2), ... X(t-N)}
     - Y RD: {Y(t-1), Y(t-2), ... Y(t-N)}
+
+- Variation: N samples could also be selected at random from all observed outcomes, or alternatively, could be selected proportionally to their recency of occurrence. 
+
 
 #### Created Recent Extrapolated Distribution (ReD)
 
