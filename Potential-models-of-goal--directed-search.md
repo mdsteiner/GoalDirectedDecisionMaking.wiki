@@ -4,10 +4,7 @@
 
 | Name| Description|
 |:------|:----|
-| SampEx: Sample Extrapolation|  |
-|     T|    Total number of trials in task|
-|     G|    Goal number of points to be achieved by trial T|
-|     Tt|    Number of points earned by trial t|
+| SampEx: Sample Extrapolation| Consider N past observations from each option and assume this is the expected distribution of the option. Calculate the likelihood that selecting this option with this fixed distribution for the rest of the game would allow one to reach the goal. Select options proportionally to this likelihood.|
 
 
 ### Definitions
