@@ -24,3 +24,11 @@
 2. Let R be T - t, the number of trials remaining in the task. Multiply each observation by R. This creates the Recent Extrapolated Distribution (ReD)
     - X ReD: {X(t-1) \* R, X(t-2) \* R, ... X(t-N) \* R},
     - Y ReD: {Y(t-1) \* R, Y(t-2) \* R, ... Y(t-N) \* R}
+
+### Calculate likelihood of reaching goal from ReD
+
+3. Let For each extrapolated outcome in the ReD, recode as 1 if it is greater than or equal to G - Yt (i.e. will reach the goal), and 0 if it is less than G - Yt (i.e.; will not reach the goal)
+
+    - X ReD: {X(t-1) \* R > , X(t-2) \* R, ... X(t-N) \* R},
+    - Y ReD: {Y(t-1) \* R, Y(t-2) \* R, ... Y(t-N) \* R}
+
