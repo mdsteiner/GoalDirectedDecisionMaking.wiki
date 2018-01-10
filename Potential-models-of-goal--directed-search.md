@@ -11,11 +11,15 @@
 |     93|   10|
 
 
-### Sample Extrapolation Model (SampEx)
+## Sample Extrapolation Model (SampEx)
+
+### Create Recent Distribution (RD)
 
 1. Consider the last N observations from each option. This creates the Recent Distribution (RD) of each option.
     - X RD: {X(t-1), X(t-2), ... X(t-N)}
     - Y RD: {Y(t-1), Y(t-2), ... Y(t-N)}
+
+### Created Recent Extrapolated Distribution (ReD)
 
 2. Let R be T - t, the number of trials remaining in the task. Multiply each observation by R. This creates the Recent Extrapolated Distribution (ReD)
     - X ReD: {X(t-1) \* R, X(t-2) \* R, ... X(t-N) \* R},
