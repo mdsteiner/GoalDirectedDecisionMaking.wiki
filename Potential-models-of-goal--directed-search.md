@@ -92,4 +92,68 @@ Assume that N, the number of observations used to evaluate options, is N = 5:
 - p(select X) = softmax(X pi, Y pi, Theta), or e-greedy(X pi, Y pi, epsilon)
 
 
+# Statistic extrapolation integration (StatExInt)
+
+- *Description* Calculate the observed sample mean and standard deviation of each option. Assume that each option is Normally distributed with these sample statistics. Calculate the likelihood that selecting each option for the rest of the game using the definition of the sum of multiple independent Normal distributions. Select options proportionally to this likelihood.
+
+- *Parameters*
+    - Theta (or epsilon), a choice sensitivity parameter, if choice rule is used
+
+#### Compute mean and standard deviation of the distributions
+
+1. Let R be T - t, the number of trials remaining in the task. Consider all sampled observations (Os) from each option. From these calculate the mean and standard deviation adapted for a distribution from which one sample represents R samples of the distribution defined solely by Os:
+
+    - X mean: mean(X Os \* R)
+    - Y mean: mean(Y Os \* R)
+
+    - X sd: sqrt(sd(X Os)^2 \* R)
+    - Y sd: sqrt(sd(Y Os)^2 \* R)
+
+- When no sample has been drawn from an option, assume mean = 0 and sd = 1.
+
+
+
+#### Compute the probability of reaching the goal
+
+2. Compute the probability of getting at least G - Yt (i.e. reaching the goal) with one sample from normal distributions with the computed means and standard deviations.
+
+    - X pi: 1 - pnorm(G - Yt, X mean, X sd)
+    - Y pi: 1 - pnorm(G - Yt, Y mean, Y sd)
+
+
+#### Select option
+
+3. Select options proportionally to their pi values (e.g; softmax or e-greedy)
+
+### Example
+
+Consider a game with a total number of trials T = 25, a goal G = 25
+
+Assume that on trial 14 a person has observed the following samples (7 from each option)
+
+- A: {5, 0, -5, -10, 20, 5, -10} (sum = 5, mean = 0.71, sd = 11.51)
+- B: {1, 1, 0, 1, -1, 1, 2} (sum = 6, mean = 0.86, sd = 0.95)
+
+Given these observations, the player has a current point total Y14 = 11, and there are R = 11 trials left and G - Y14 = 14 points remain untill the goal.
+
+
+1. Compute mean and sds
+    - X mean = 0.71 * 11 = 7.81
+    - Y mean = 0.86 * 11 = 9.46
+
+    - X sd = sqrt(11.51^2 \* 11) = 38.17
+    - Y sd = sqrt(0.95^2 \* 11) = 3.15
+
+
+2. Compute the probability of reaching the goal
+    - X pi = 1 - pnorm(14, 7.81, 38.17) = 0.44
+    - Y pi = 1 - pnorm(14, 9.46, 3.15) = 0.07
+
+3. Select option proportionally to X pi and Y pi
+
+- p(select X) = softmax(X pi, Y pi, Theta), or e-greedy(X pi, Y pi, epsilon)
+
+
+
+
 
