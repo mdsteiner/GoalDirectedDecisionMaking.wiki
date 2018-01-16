@@ -1,3 +1,7 @@
+### Notes
+
+- Look at the BEAST (Best estimate plus sampling theory) model by Erev for justification of sampling processes in impression formation.
+
 ### Models
 
 ### Definitions
