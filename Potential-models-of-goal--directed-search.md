@@ -4,8 +4,9 @@
 
 | Short Name| Long Name |Description|Notes|
 |:------|:----|:----|:---|
-| SampExHeur |Sample Extrapolation heuristic| Consider N past observations from each option and assume this is the future distribution of the option. Calculate the likelihood that selecting this option with this fixed distribution for the rest of the game would allow one to reach the goal. Select options proportionally to this likelihood.| |
+| SampExHeur |Sample Extrapolation heuristic| Consider N past observations from each option and assume this is the future distribution of the option. Calculate the likelihood that selecting this option with this fixed distribution for the rest of the game would allow one to reach the goal. Select options proportionally to this likelihood.| Could be very similar to the SWIM model by Ashbey and Rakow (but read highly critical commentary by Wulff and Pachur)|
 | StatExInt |Statistic extrapolation integration | Calculate the observed sample mean and standard deviation of each option. Assume that each option is Normally distributed with these sample statistics. Calculate the likelihood that selecting each option for the rest of the game using the definition of the sum of multiple independent Normal distributions. Select options proportionally to this likelihood.|Used in Steiner Thesis |
+| Ludwig's Model (colleague of Sutton) | Not sure| Given N trials left in the game, do a mental simulation (for each option) where you draw N samples from all past samples from the option. Calculate the percent of simulations that would lead to reaching the goal. Then, choose the option that has the highest success rate.| Dirk suggested this. But the paper may or may not be published. | 
 
 ### Definitions
 
